@@ -47,6 +47,17 @@ const DEFAULT_HOLIDAY_RANGES = {
     ['2026-09-25', '2026-09-27'],
     ['2026-10-01', '2026-10-07'],
   ],
+  // 国办发明电〔2026〕10号：
+  // https://www.gov.cn/gongbao/2026/issue_13106/202611/content_7086651.html
+  2027: [
+    ['2027-01-01', '2027-01-03'],
+    ['2027-02-05', '2027-02-13'],
+    ['2027-04-03', '2027-04-05'],
+    ['2027-05-01', '2027-05-05'],
+    ['2027-06-09', '2027-06-09'],
+    ['2027-09-15', '2027-09-15'],
+    ['2027-10-01', '2027-10-07'],
+  ],
 }
 
 /** Off-peak CNY prices per 1M tokens, matched case-insensitively against the model id. */
@@ -497,7 +508,9 @@ function viewSchema(shape) {
 function definition(key, summary, config, view, shape) {
   return {
     key,
-    stateVersion: 2,
+    // v3: the 2027 holiday calendar changes the peak/off-peak bucket stored in
+    // state, so older checkpoints must refold instead of keeping stale prices.
+    stateVersion: 3,
     stateSchema: { parse: normalizeState },
     init,
     apply: (state, event) => foldEvent(state, event, config),

@@ -1,8 +1,11 @@
 {
   "name": "dsh-spend-pulse",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "DeepSeek Harness balance monitor: account balance and today's spend in the sidebar, plus per-turn token usage and cost under every reply (official DeepSeek prices, peak windows, and holidays; other routes show ≈).",
   "type": "module",
+  "scripts": {
+    "test": "node --test"
+  },
   "exports": {
     ".": "./index.js",
     "./client": "./client.js",

@@ -4,7 +4,7 @@
 
 > **第三方插件声明**：本项目是独立开发、公开发布的第三方开源插件，**不是 DeepSeek 官方插件**，也不代表或受 DeepSeek 认可、认证或赞助。DeepSeek、DeepSeek Harness 及相关名称为其各自权利人的商标或产品名称。插件按 MIT License 提供，不提供任何形式的账单准确性或适用性保证。
 
-当前版本：`0.1.1` · 许可证：[MIT](LICENSE) · npm 包名：`dsh-spend-pulse`
+当前版本：`0.1.2` · 许可证：[MIT](LICENSE) · npm 包名：`dsh-spend-pulse`
 
 ## 功能与界面效果
 
@@ -22,7 +22,7 @@
 
 ## 支持环境与依赖
 
-- **DSH 版本**：`package.json` 的 `engines.dsh` 为 `^0.4.0-rc.2`。本次 `0.1.1` 发布已在 **DSH 0.4.0-rc.2** 上实际安装并加载验证；其他版本未逐一测试，DSH 仍处于快速迭代期，预发布版本尤其可能发生接口变化。
+- **DSH 版本**：`package.json` 的 `engines.dsh` 为 `^0.4.0-rc.2`。`0.1.2` 已在 **DSH 0.4.0-rc.2** 上实际安装并加载验证；其他版本未逐一测试，DSH 仍处于快速迭代期，预发布版本尤其可能发生接口变化。
 - **技术形态**：纯 JavaScript，Host 端 `index.js`，Client 端 `client.js`（`platform: "web"`），无构建步骤，无第三方运行时依赖。
 - **DeepSeek 账号**：余额依赖 DSH 中已经存在的 DeepSeek 登录及 DSH 的账户服务 `remote:account`（必要时回退到 `ctx.remote.account`）。插件不会要求你在本项目里填写账号、密码、API Key 或 npm 凭据。未登录时余额显示未登录，但基于会话日志的费用估算仍可工作。
 - 安装或更新 npm 包时需要联网。费用数据来自 DSH 会话日志里 provider 上报的 Token 用量。
@@ -32,12 +32,13 @@
 在已经安装 **DSH 0.4.0-rc.2** 的电脑上，用 DSH 自带的插件管理命令从 npm 安装到指定 profile：
 
 ```powershell
-dsh plugin --profile spend-pulse-web add dsh-spend-pulse@0.1.1
+dsh plugin --profile spend-pulse-web add dsh-spend-pulse@0.1.2
 ```
 
-- `spend-pulse-web` 是本次发布验证所用的全新隔离 Web profile 名称，不是必须照抄的名字。桌面端可将 profile 换成你实际使用的配置（本机桌面端为 `desktop`）；**请只对自己的目标 profile 执行**。不确定 profile 名时，可在 DSH 的插件页面安装或查看当前配置。
-- 安装器会把包装入该 profile 的 `node_modules`，并把 `dsh-spend-pulse` 加入启用的 `dsh.profile.bundles`。安装后启动或重新打开 DSH；本次验证是安装后启动一个全新 profile，未测试运行中的热更新。
-- 在 DSH 0.4.0-rc.2 隔离 profile 的实际结果：安装器识别并自动启用 `dsh-spend-pulse@0.1.1`，`listBundles` 返回 `enabled: true`、`installed: true` 且没有错误；Host 行 `include:spend-pulse` 的运行时 `fiberPhase` 为 `active`；`sidebar.footer.action`（余额行）、`sidebar.session.row.trailing`（会话行金额）、`conversation.chat.turnTail`（每轮消耗）三个客户端挂载点均处于 active。隔离 profile 未登录 DeepSeek，因此余额行实际渲染为「未登录」，今日消耗显示 `¥0`；真实余额数值和正数费用在真实会话中的显示未在该隔离账号中验证。
+- `spend-pulse-web` 是验证时使用的全新隔离 Web profile 示例名称，不是必须照抄的名字。桌面端可将 profile 换成你实际使用的配置（本机桌面端为 `desktop`）；**请只对自己的目标 profile 执行**。不确定 profile 名时，可在 DSH 的插件页面安装或查看当前配置。
+- 安装器会把包装入该 profile 的 `node_modules`，并把 `dsh-spend-pulse` 加入启用的 `dsh.profile.bundles`。安装后启动或重新打开 DSH；验证时是安装后启动一个全新 profile，未测试运行中的热更新。
+- 在 DSH 0.4.0-rc.2 隔离 Web profile 的安装验证中，安装器能识别并自动启用本包，`listBundles` 返回 `enabled: true`、`installed: true` 且没有错误；Host 行 `include:spend-pulse` 的运行时 `fiberPhase` 为 `active`；`sidebar.footer.action`（余额行）、`sidebar.session.row.trailing`（会话行金额）、`conversation.chat.turnTail`（每轮消耗）三个客户端挂载点均处于 active。隔离 profile 未登录 DeepSeek，因此余额行实际渲染为「未登录」，今日消耗显示 `¥0`；真实余额数值和正数费用在真实会话中的显示未在该隔离账号中验证。
+- `0.1.2` 已在本地桌面 profile 的 DSH 0.4.0-rc.2 上重载验证：Host 行 `include:spend-pulse` 为 active，余额行挂载点 `spend-pulse-balance` 为 active。该版本相对 `0.1.1` 只改动 Host 端内置日历和投影状态版本，客户端代码未变。
 - 若安装时出现 `incompatible-version`，说明当前 DSH 与包声明的版本不匹配。请升级 DSH 或等待插件发布兼容版本，**不要使用版本豁免代替兼容性修复**。
 
 也可以从本仓库源码构建 npm tarball 后安装，但在本机 PowerShell 中，DSH 0.4.0-rc.2 实际执行通过的安装器命令就是上面的 `dsh plugin ... add` 形式。不要手工修改 DSH 安装目录。
@@ -63,14 +64,14 @@ dsh plugin --profile spend-pulse-web add dsh-spend-pulse@0.1.1
       'v4-pro': { cacheHit: 0.15, cacheMiss: 4.5, output: 13.5 }
     exactProviders: ['deepseek-official']
     exactModels: ['flash', 'v4-pro']
-    holidays: ['2027-01-01']
+    holidays: ['2028-01-01']
 ```
 
 - `currency` 只影响费用金额的显示符号；默认费用按人民币（CNY）价目计算。余额按 DSH 返回的钱包自身币种显示。
 - `peakMultiplier`、`peakWindows`、`peakWeekdaysOnly` 控制峰时加价。默认高峰为北京时间（UTC+8）周一至周五 `09:00–12:00`、`14:00–18:00`，周末和内置中国法定节假日为低谷。
 - `summaryDays` 控制每个会话摘要保留多少天的每日费用，取值会限制在 1–60。
 - `modelPrices` 的键按小写子串匹配模型 ID，**先声明的键优先**；每个价格项可以只写部分字段，缺少的字段继承 `fallbackPrice`。默认匹配顺序是 `v4-pro`、`flash`、`chat`、`reasoner`，都不匹配时用 `fallbackPrice`。
-- `exactProviders` / `exactModels` 决定哪些线路可以去掉 `≈`。`holidays` 用于补充内置日历未覆盖的节假日日期（`YYYY-MM-DD`）。上面 YAML 里的 `holidays` 只是配置格式示例，不是完整的 2027 年放假安排。
+- `exactProviders` / `exactModels` 决定哪些线路可以去掉 `≈`。`holidays` 用于补充内置日历未覆盖的节假日日期（`YYYY-MM-DD`）。上面 YAML 里的 `holidays: ['2028-01-01']` 只是配置格式示例，不是 2028 年放假安排；2028 年官方安排公布前不要把它当作真实日期。
 - 自定义 `modelPrices` 后，计算结果不再等同于内置官方价目；如果只是自定价格，建议同步调整 `exactModels`（例如设为空），让界面保留 `≈`。
 - 修改配置后如未生效，请重启 DSH；不同 profile 的 HMR/重载行为可能不同，本版本未对热更新作兼容性承诺。
 
@@ -105,7 +106,7 @@ Host 端从持久化的会话事件中汇总 provider 上报的 Token，形成�
 
 其他限制：
 
-- 默认内置中国法定节假日日历只覆盖 **2025 和 2026 年**。其他年份的轮次即使线路受支持也保留 `≈`，直到通过 `holidays` 补充该年度的放假日（内置日历不会自动更新）。2027 年起的费用默认属于估算。
+- 默认内置中国法定节假日日历覆盖 **2025–2027 年**，其中 2027 年按《国务院办公厅关于2027年部分节假日安排的通知》（国办发明电〔2026〕10号）录入。其他年份的轮次即使线路受支持也保留 `≈`，直到通过 `holidays` 补充该年度的放假日（内置日历不会自动更新）。2028 年起的费用默认属于估算。
 - 每轮累计只统计会话日志里已有对应投影数据的 Assistant 结算/用量事件；在插件安装之前的历史事件没有 `spendTotals` 投影。插件关闭或卸载时，其注册的投影和界面一并移除，不维护独立账本。
 - 「今日消耗」只汇总**当前侧边栏列出的会话**的 `spendTotals`，不包含已归档或不再列出的会话。已关闭且已有投影检查点的会话可以贡献其缓存值；安装插件后还没产生新轮次或新检查点的旧会话，在下次活动前可能显示为 `0`，这是已知的覆盖缺口。
 - 费用估算用的是 DSH 本地会话日志中的 provider 上报值，不通过读取钱包扣款差额来校准；日志缺失、不完整或 provider/model 未知时会走回退价并保留 `≈`。余额与费用由不同来源计算，两者不必恰好相抵。
@@ -138,6 +139,7 @@ dsh plugin --profile spend-pulse-smoke remove dsh-spend-pulse
 node --check index.js
 node --check client.js
 node -e "JSON.parse(require('fs').readFileSync('package.json','utf8')); console.log('package.json OK')"
+npm test
 npm pack --dry-run
 ```
 
