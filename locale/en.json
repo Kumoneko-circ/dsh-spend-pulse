@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Sidebar balance and spend",
+    "description": "Adds a balance row above Settings in the sidebar showing your DeepSeek account balance and today's spend, and appends each reply with that turn's token usage and cost. Cost follows DeepSeek's published token prices, peak windows, and PRC holidays for official DeepSeek routes; other routes keep an ≈ estimate."
+  }
+}

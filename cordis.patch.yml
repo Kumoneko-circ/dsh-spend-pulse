@@ -1,0 +1,6 @@
+# dsh-spend-pulse: the Host half registers the spend projections; the Client
+# half (declared through package.json dsh.client) draws the sidebar balance row
+# and the per-turn spend line.
+- insert:
+    - id: spend-pulse
+      name: dsh-spend-pulse

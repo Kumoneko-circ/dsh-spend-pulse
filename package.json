@@ -1,0 +1,64 @@
+{
+  "name": "dsh-spend-pulse",
+  "version": "0.1.1",
+  "description": "DeepSeek Harness balance monitor: account balance and today's spend in the sidebar, plus per-turn token usage and cost under every reply (official DeepSeek prices, peak windows, and holidays; other routes show ≈).",
+  "type": "module",
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "index.js",
+    "client.js",
+    "cordis.patch.yml",
+    "locale/*.json",
+    "icon.svg",
+    "README.md",
+    "LICENSE"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": [
+        "@deepseek-ai/dsh-client-ui-sidebar",
+        "@deepseek-ai/dsh-client-ui-conversation",
+        "@deepseek-ai/dsh-client-ui-chat",
+        "@deepseek-ai/dsh-client-ui-session",
+        "@deepseek-ai/dsh-client-ui-slots",
+        "@deepseek-ai/dsh-client-locale",
+        "@deepseek-ai/dsh-api-remotes"
+      ]
+    }
+  },
+  "engines": {
+    "dsh": "^0.4.0-rc.2"
+  },
+  "keywords": [
+    "deepseek",
+    "deepseek-harness",
+    "dsh",
+    "dsh-plugin",
+    "balance",
+    "spend",
+    "token-usage",
+    "cost-estimator",
+    "sidebar"
+  ],
+  "author": "Kumoneko-circ",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Kumoneko-circ/dsh-spend-pulse.git"
+  },
+  "homepage": "https://github.com/Kumoneko-circ/dsh-spend-pulse#readme",
+  "bugs": {
+    "url": "https://github.com/Kumoneko-circ/dsh-spend-pulse/issues"
+  }
+}
